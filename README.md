@@ -260,3 +260,31 @@ Los scripts de generación utilizan la semilla aleatoria `42`, de modo que los r
 ## Repositorio
 
 [GitHub — biblioteca-grafos](https://github.com/agaribaldib26/biblioteca-grafos)
+## Proyecto 6 — Fruchterman–Reingold y Barnes–Hut
+
+Se implementaron dos disposiciones de grafos en Pygame: Fruchterman–Reingold exacto, con repulsión O(n²), y la aproximación mediante quadtree de Barnes–Hut, usualmente O(n log n). Ambos aplican atracción por las aristas, O(m).
+
+```powershell
+python -m pip install -r requirements-proyecto6.txt
+python -m examples.prueba_fr
+python -m examples.visualizar_fr --modelo malla --n 100 --modo exacto
+python -m examples.visualizar_fr --modelo malla --n 100 --modo barnes_hut
+```
+
+Consulta `docs/PROYECTO6.md` para parámetros y controles. Las capturas se guardan en `output/proyecto6/capturas/` y los videos se documentarán mediante enlaces a archivos adjuntos de GitHub.
+
+### Videos — modo exacto y Barnes–Hut
+
+| Modelo | 100 nodos | 500 nodos |
+|---|---|---|
+| Malla | https://github.com/user-attachments/assets/315b9161-8115-40d2-9641-6acb1f9b67b1 | https://github.com/user-attachments/assets/48f5c673-9494-4f6c-99a3-6e8f83adf7b7 |
+| Erdős–Rényi | https://github.com/user-attachments/assets/e3cc6539-5d8e-432c-a6f4-e6ab69c47d94 | https://github.com/user-attachments/assets/e24996cc-c308-4af4-b09f-9c2cb2eb5b8b
+ |
+| Gilbert | https://github.com/user-attachments/assets/6df39838-7740-451d-8fc9-a438dded2632
+ | https://github.com/user-attachments/assets/d79f02e3-efb9-469a-a196-3a76bcebab7d |
+| Geográfico | https://github.com/user-attachments/assets/05de1c4d-a751-4c7f-acdf-c4a3c32c5dbb
+ | https://github.com/user-attachments/assets/89eb4fef-f509-46a2-8da4-47a22adc05bc |
+| Barabási–Albert | https://github.com/user-attachments/assets/1a8e51a3-7739-44cd-b3f8-d9acf861b5ff
+ | https://github.com/user-attachments/assets/becf2908-3b51-4749-b8ff-d8c105746f0c |
+| Dorogovtsev–Mendes | https://github.com/user-attachments/assets/b1d8d71f-2b93-4f06-bc3a-e43ceae478d3
+ | https://github.com/user-attachments/assets/3fb1b087-a75f-4e68-a19d-fcc1440a12c3 |
