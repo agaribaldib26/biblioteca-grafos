@@ -1,6 +1,6 @@
 # Biblioteca de Grafos
 
-Biblioteca orientada a objetos desarrollada en **Python 3** para representar grafos dirigidos y no dirigidos, generar grafos mediante distintos modelos, realizar recorridos, calcular caminos mínimos y árboles de expansión mínima, y visualizar grafos con Pygame mediante un algoritmo Spring. Incluye exportación al formato **GraphViz (`.gv`)** y visualizaciones de los resultados.
+Biblioteca orientada a objetos desarrollada en **Python 3** para representar grafos dirigidos y no dirigidos, generar grafos mediante distintos modelos, realizar recorridos, calcular caminos mínimos y árboles de expansión mínima, y visualizar grafos con Pygame mediante Spring, Fruchterman–Reingold y Barnes–Hut. Incluye exportación al formato **GraphViz (`.gv`)** y visualizaciones de los resultados.
 
 Proyecto desarrollado como parte de la asignatura **Diseño y Análisis de Algoritmos**.
 
@@ -136,6 +136,84 @@ https://github.com/user-attachments/assets/4e3a30c2-37a6-4c6a-9abd-40aafe91d3c7
 
 > Nota: los enlaces de GitHub se colocan solos en su propia línea para facilitar su visualización como reproductores en la página del repositorio.
 
+### Force-directed con Pygame — Proyecto 6
+
+Visualización interactiva de grafos mediante dos variantes del algoritmo **Fruchterman–Reingold (1991)**:
+
+- **Fruchterman–Reingold exacto:** calcula las fuerzas repulsivas entre todos los pares de vértices, con complejidad `O(n² + m)` por iteración.
+- **Fruchterman–Reingold con Barnes–Hut:** utiliza un **quadtree** para aproximar las repulsiones de regiones lejanas. Su costo típico es `O(n log n + m)` por iteración, aunque depende de la distribución espacial.
+- **Motor de fuerzas:** `src/grafos/fruchterman_reingold.py`.
+- **Visualización interactiva:** `examples/visualizar_fr.py`, desarrollada con Pygame.
+- **Pruebas:** `examples/prueba_fr.py`.
+
+**Entregables del Proyecto 6:** visualizaciones de los seis modelos de generación con **100 y 500 nodos**, capturas de pantalla para los dos algoritmos y enlaces a los videos de ejecución. Las capturas se encuentran en `output/proyecto6/capturas/` y las instrucciones adicionales en `docs/PROYECTO6.md`.
+
+#### Videos de ejecución
+
+Los siguientes enlaces corresponden a los videos proporcionados para cada modelo y tamaño:
+
+##### Malla
+
+**100 nodos**
+
+https://github.com/user-attachments/assets/315b9161-8115-40d2-9641-6acb1f9b67b1
+
+**500 nodos**
+
+https://github.com/user-attachments/assets/48f5c673-9494-4f6c-99a3-6e8f83adf7b7
+
+##### Erdős–Rényi
+
+**100 nodos**
+
+https://github.com/user-attachments/assets/e3cc6539-5d8e-432c-a6f4-e6ab69c47d94
+
+**500 nodos**
+
+https://github.com/user-attachments/assets/e24996cc-c308-4af4-b09f-9c2cb2eb5b8b
+
+##### Gilbert
+
+**100 nodos**
+
+https://github.com/user-attachments/assets/6df39838-7740-451d-8fc9-a438dded2632
+
+**500 nodos**
+
+https://github.com/user-attachments/assets/d79f02e3-efb9-469a-a196-3a76bcebab7d
+
+##### Geográfico
+
+**100 nodos**
+
+https://github.com/user-attachments/assets/05de1c4d-a751-4c7f-acdf-c4a3c32c5dbb
+
+**500 nodos**
+
+https://github.com/user-attachments/assets/89eb4fef-f509-46a2-8da4-47a22adc05bc
+
+##### Barabási–Albert
+
+**100 nodos**
+
+https://github.com/user-attachments/assets/1a8e51a3-7739-44cd-b3f8-d9acf861b5ff
+
+**500 nodos**
+
+https://github.com/user-attachments/assets/becf2908-3b51-4749-b8ff-d8c105746f0c
+
+##### Dorogovtsev–Mendes
+
+**100 nodos**
+
+https://github.com/user-attachments/assets/b1d8d71f-2b93-4f06-bc3a-e43ceae478d3
+
+**500 nodos**
+
+https://github.com/user-attachments/assets/3fb1b087-a75f-4e68-a19d-fcc1440a12c3
+
+> Los videos están alojados como archivos adjuntos de GitHub; no se incluyen archivos `.mp4` en el repositorio.
+
 ## Estructura del repositorio
 
 ```text
@@ -146,7 +224,8 @@ biblioteca-grafos/
 │       ├── arista.py
 │       ├── grafo.py
 │       ├── generadores.py
-│       └── spring.py
+│       ├── spring.py
+│       └── fruchterman_reingold.py
 ├── examples/
 │   ├── generar_entrega.py
 │   ├── generar_entrega_proyecto2.py
@@ -158,6 +237,8 @@ biblioteca-grafos/
 │   ├── prueba_mst.py
 │   ├── visualizar_spring.py
 │   ├── prueba_spring.py
+│   ├── visualizar_fr.py
+│   ├── prueba_fr.py
 │   └── ... otros ejemplos de prueba
 ├── output/
 │   ├── gv/                  # Proyecto 1
@@ -174,11 +255,15 @@ biblioteca-grafos/
 │   │   ├── capturas/
 │   │   ├── pesos_mst.txt
 │   │   └── resultados_mst.csv
-│   └── proyecto5/
+│   ├── proyecto5/
+│   │   └── capturas/
+│   └── proyecto6/
 │       └── capturas/
 ├── docs/
-│   └── PROYECTO5.md
+│   ├── PROYECTO5.md
+│   └── PROYECTO6.md
 ├── requirements-proyecto5.txt
+├── requirements-proyecto6.txt
 ├── README.md
 └── .gitignore
 ```
@@ -188,10 +273,11 @@ biblioteca-grafos/
 - Python 3.
 - Para visualizar o renderizar archivos `.gv`: **Graphviz** y/o **Gephi** (herramientas externas; no son necesarias para ejecutar los algoritmos de la biblioteca).
 - Los generadores y algoritmos de la biblioteca usan módulos de la biblioteca estándar de Python.
-- Para el Proyecto 5 se requiere `pygame-ce`, importado en el código como `pygame`:
+- Para los Proyectos 5 y 6 se utiliza **Pygame** (mediante `pygame-ce`, importado como `pygame`). Instala sus dependencias con:
 
 ```powershell
 python -m pip install -r requirements-proyecto5.txt
+python -m pip install -r requirements-proyecto6.txt
 ```
 
 Desde la **raíz del repositorio**, ejecutar en PowerShell:
@@ -214,6 +300,12 @@ python -m examples.visualizar_spring --modelo malla --n 100
 
 # Visualización del Proyecto 5 (ejemplo: 500 nodos)
 python -m examples.visualizar_spring --modelo malla --n 500
+
+# Visualización del Proyecto 6: Fruchterman–Reingold exacto
+python -m examples.visualizar_fr --modelo malla --n 100 --modo exacto
+
+# Visualización del Proyecto 6: Barnes–Hut
+python -m examples.visualizar_fr --modelo malla --n 100 --modo barnes_hut
 ```
 
 Los comandos de los Proyectos 1 a 4 generan los archivos `.gv` correspondientes. Las imágenes PNG incluidas en el repositorio fueron preparadas a partir de esos grafos utilizando herramientas de visualización.
@@ -226,6 +318,7 @@ python -m examples.prueba_dijkstra
 python -m examples.prueba_mst
 python -m examples.probar_mst_modelos
 python -m examples.prueba_spring
+python -m examples.prueba_fr
 ```
 
 ### Ejemplo de uso
@@ -253,38 +346,12 @@ Para ejecutar Dijkstra sobre un grafo generado, primero deben asignarse **pesos 
 
 Por defecto, el proyecto utiliza el modo aproximado. Para ejecutar el cálculo exacto de las repulsiones se puede agregar `--exacto` al comando de visualización, aunque su costo es mayor.
 
+Para los controles y parámetros de los visualizadores del Proyecto 6, consulta `docs/PROYECTO6.md`.
+
 ## Notas de reproducibilidad
 
-Los scripts de generación utilizan la semilla aleatoria `42`, de modo que los resultados son reproducibles al ejecutarlos con la misma implementación y configuración. Los pesos del Proyecto 3 se guardan en los archivos `.gv`, y las distancias acumuladas se muestran en las etiquetas de los nodos de los árboles calculados. En el Proyecto 4 se conservan los pesos del MST en archivos de resumen. En el Proyecto 5 se puede fijar la semilla mediante `--semilla` para repetir la disposición inicial y el grafo generado.
+Los scripts de generación utilizan la semilla aleatoria `42`, de modo que los resultados son reproducibles al ejecutarlos con la misma implementación y configuración. Los pesos del Proyecto 3 se guardan en los archivos `.gv`, y las distancias acumuladas se muestran en las etiquetas de los nodos de los árboles calculados. En el Proyecto 4 se conservan los pesos del MST en archivos de resumen. En el Proyecto 5 se puede fijar la semilla mediante `--semilla` para repetir la disposición inicial y el grafo generado. En el Proyecto 6 se documentan ambas variantes de Fruchterman–Reingold y sus evidencias de ejecución.
 
 ## Repositorio
 
 [GitHub — biblioteca-grafos](https://github.com/agaribaldib26/biblioteca-grafos)
-## Proyecto 6 — Fruchterman–Reingold y Barnes–Hut
-
-Se implementaron dos disposiciones de grafos en Pygame: Fruchterman–Reingold exacto, con repulsión O(n²), y la aproximación mediante quadtree de Barnes–Hut, usualmente O(n log n). Ambos aplican atracción por las aristas, O(m).
-
-```powershell
-python -m pip install -r requirements-proyecto6.txt
-python -m examples.prueba_fr
-python -m examples.visualizar_fr --modelo malla --n 100 --modo exacto
-python -m examples.visualizar_fr --modelo malla --n 100 --modo barnes_hut
-```
-
-Consulta `docs/PROYECTO6.md` para parámetros y controles. Las capturas se guardan en `output/proyecto6/capturas/` y los videos se documentarán mediante enlaces a archivos adjuntos de GitHub.
-
-### Videos — modo exacto y Barnes–Hut
-
-| Modelo | 100 nodos | 500 nodos |
-|---|---|---|
-| Malla | https://github.com/user-attachments/assets/315b9161-8115-40d2-9641-6acb1f9b67b1 | https://github.com/user-attachments/assets/48f5c673-9494-4f6c-99a3-6e8f83adf7b7 |
-| Erdős–Rényi | https://github.com/user-attachments/assets/e3cc6539-5d8e-432c-a6f4-e6ab69c47d94 | https://github.com/user-attachments/assets/e24996cc-c308-4af4-b09f-9c2cb2eb5b8b
- |
-| Gilbert | https://github.com/user-attachments/assets/6df39838-7740-451d-8fc9-a438dded2632
- | https://github.com/user-attachments/assets/d79f02e3-efb9-469a-a196-3a76bcebab7d |
-| Geográfico | https://github.com/user-attachments/assets/05de1c4d-a751-4c7f-acdf-c4a3c32c5dbb
- | https://github.com/user-attachments/assets/89eb4fef-f509-46a2-8da4-47a22adc05bc |
-| Barabási–Albert | https://github.com/user-attachments/assets/1a8e51a3-7739-44cd-b3f8-d9acf861b5ff
- | https://github.com/user-attachments/assets/becf2908-3b51-4749-b8ff-d8c105746f0c |
-| Dorogovtsev–Mendes | https://github.com/user-attachments/assets/b1d8d71f-2b93-4f06-bc3a-e43ceae478d3
- | https://github.com/user-attachments/assets/3fb1b087-a75f-4e68-a19d-fcc1440a12c3 |
